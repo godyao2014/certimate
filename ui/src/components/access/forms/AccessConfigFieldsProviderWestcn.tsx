@@ -32,6 +32,16 @@ const AccessConfigFormFieldsProviderWestcn = () => {
         <Input.Password autoComplete="new-password" placeholder={t("access.form.westcn_api_password.placeholder")} />
       </Form.Item>
 
+      <Form.Item
+        name={[parentNamePath, "apiBaseUrl"]}
+        initialValue={initialValues.apiBaseUrl}
+        label={t("access.form.westcn_api_base_url.label")}
+        extra={t("access.form.westcn_api_base_url.help")}
+        rules={[formRule]}
+      >
+        <Input placeholder="https://api.west.cn/api/v2" />
+      </Form.Item>
+
       <Form.Item>
         <Tips message={<span dangerouslySetInnerHTML={{ __html: t("access.form.westcn_agent.guide") }}></span>} />
       </Form.Item>
@@ -43,6 +53,7 @@ const getInitialValues = (): Nullish<z.infer<ReturnType<typeof getSchema>>> => {
   return {
     username: "",
     apiPassword: "",
+    apiBaseUrl: "",
   };
 };
 
@@ -52,6 +63,15 @@ const getSchema = ({ i18n = getI18n() }: { i18n: ReturnType<typeof getI18n> }) =
   return z.object({
     username: z.string().nonempty(),
     apiPassword: z.string().nonempty(),
+    apiBaseUrl: z
+      .union([
+        z.literal(""),
+        z.url({ protocol: /^https$/ }).refine((value) => {
+          const url = new URL(value);
+          return !url.username && !url.password && !url.search && !url.hash;
+        }),
+      ])
+      .nullish(),
   });
 };
 
