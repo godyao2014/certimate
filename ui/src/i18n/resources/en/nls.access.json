@@ -1671,6 +1671,10 @@
       "label": "West.cn agent API password",
       "placeholder": "Please enter West.cn agent API password"
     },
+    "westcn_api_base_url": {
+      "label": "API base URL (Optional)",
+      "help": "Leave blank for West.cn. Enter an HTTPS origin or a full API prefix; an origin defaults to /api/v2."
+    },
     "westcn_agent": {
       "guide": "West.cn API only supports calls from agents. Learn more about this: <br><a href=\"https://www.west.cn/CustomerCenter/doc/apiv2.html#12u3001u8eabu4efdu9a8cu8bc10a3ca20id3d12u3001u8eabu4efdu9a8cu8bc13e203ca3e\" target=\"_blank\">https://www.west.cn/CustomerCenter/doc/apiv2.html</a>"
     },
