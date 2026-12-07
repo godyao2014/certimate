@@ -714,6 +714,7 @@ type AccessConfigForWeComBot struct {
 type AccessConfigForWestcn struct {
 	Username    string `json:"username"`
 	ApiPassword string `json:"apiPassword"`
+	ApiBaseUrl  string `json:"apiBaseUrl,omitempty"`
 }
 
 type AccessConfigForXinnet struct {
